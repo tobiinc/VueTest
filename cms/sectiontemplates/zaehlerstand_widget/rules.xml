@@ -1,2 +1,20 @@
 <RULES>
+  <RULE>
+    <WITH><NOT><PROPERTY name="EMPTY" source="st_headline"/></NOT></WITH>
+    <DO>
+      <VALIDATION scope="SAVE">
+        <PROPERTY name="VALID" source="st_headline"/>
+        <MESSAGE lang="*" text="Bitte eine Überschrift eingeben."/>
+      </VALIDATION>
+    </DO>
+  </RULE>
+  <RULE>
+    <WITH><NOT><PROPERTY name="EMPTY" source="st_energy_type"/></NOT></WITH>
+    <DO>
+      <VALIDATION scope="SAVE">
+        <PROPERTY name="VALID" source="st_energy_type"/>
+        <MESSAGE lang="*" text="Bitte eine Energieart auswählen."/>
+      </VALIDATION>
+    </DO>
+  </RULE>
 </RULES>

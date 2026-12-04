@@ -1,13 +1,28 @@
 <CMS_MODULE>
-  <CMS_INPUT_TEXT name="headline" hFill="yes">
-    <LANGINFOS>
-      <LANGINFO lang="*" label="Headline"/>
-    </LANGINFOS>
+  <CMS_INPUT_TEXT name="st_headline" hFill="YES" allowEmpty="NO" maxInputLength="80" convertEntities="QUOTE" useLanguages="NO">
+    <LANGINFOS><LANGINFO lang="*" label="Überschrift"/></LANGINFOS>
   </CMS_INPUT_TEXT>
 
-  <CMS_INPUT_TEXTAREA name="st_text">
-    <LANGINFOS>
-      <LANGINFO lang="*" label="Text"/>
-    </LANGINFOS>
+  <CMS_INPUT_TEXTAREA name="st_text" hFill="YES" useLanguages="NO" convertEntities="QUOTE">
+    <LANGINFOS><LANGINFO lang="*" label="Einleitungstext"/></LANGINFOS>
   </CMS_INPUT_TEXTAREA>
+
+  <CMS_INPUT_COMBOBOX name="st_energy_type" allowEmpty="NO" useLanguages="NO">
+    <ENTRIES>
+      <ENTRY value="gas"><LANGINFOS><LANGINFO lang="*" label="Gas"/></LANGINFOS></ENTRY>
+      <ENTRY value="strom"><LANGINFOS><LANGINFO lang="*" label="Strom"/></LANGINFOS></ENTRY>
+    </ENTRIES>
+    <LANGINFOS><LANGINFO lang="*" label="Energieart"/></LANGINFOS>
+  </CMS_INPUT_COMBOBOX>
+
+  <CMS_INPUT_CHECKBOX name="st_show_history" useLanguages="NO">
+    <ENTRIES>
+      <ENTRY value="true"><LANGINFOS><LANGINFO lang="*" label="Verlauf anzeigen"/></LANGINFOS></ENTRY>
+    </ENTRIES>
+    <LANGINFOS><LANGINFO lang="*" label="Bisherige Zählerstände"/></LANGINFOS>
+  </CMS_INPUT_CHECKBOX>
+
+  <CMS_INPUT_TEXT name="st_success_message" hFill="YES" maxInputLength="200" convertEntities="QUOTE" useLanguages="NO">
+    <LANGINFOS><LANGINFO lang="*" label="Erfolgsmeldung" description="Leer lassen für die Standardmeldung"/></LANGINFOS>
+  </CMS_INPUT_TEXT>
 </CMS_MODULE>
