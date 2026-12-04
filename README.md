@@ -25,11 +25,11 @@ und Stellen, die man besser machen kann. Das Finden und Beheben gehört zur Aufg
 ## Voraussetzungen und Start
 
 - Node.js **22** oder neuer
-- Für Teil C: .NET 8+ **oder** Java 21+
+- Für Teil C: .NET 8+ (`dotnet` im `PATH`)
 
 ```bash
 npm install
-npm start            # startet Mock-API (Port 3001) und Vite-Dev-Server (Port 5173)
+npm start            # startet Mock-API (3001), Backend-Proxy (3002) und Vite (5173)
 ```
 
 Dann <http://localhost:5173> öffnen.
@@ -37,7 +37,7 @@ Dann <http://localhost:5173> öffnen.
 | Befehl | Zweck |
 |---|---|
 | `npm start` | Mock-API und Dev-Server zusammen starten |
-| `npm run mock-api` / `npm run dev` | einzeln starten |
+| `npm run mock-api` / `npm run backend` / `npm run dev` | einzeln starten |
 | `npm run mock-api:reset` | Mock-Daten auf den Ausgangszustand zurücksetzen |
 | `npm test` | Unit-Tests (Vitest) |
 | `npm run lint` | ESLint |
@@ -133,12 +133,13 @@ begründen. Viel Spaß!
 
 - **Widget:** Zähler und Stände werden pro Instanz geladen; beim Wechsel wird neu geladen und verspätete Antworten werden ignoriert. Stände sind nach Datum sortiert, Einheiten kommen vom Zähler. Lade-, Fehler- und Erfolgszustände, Retry, Labels und Tastaturbedienung ersetzen Alerts. Die ausgelagerte Validierung verarbeitet Dezimalkommas und Tausenderpunkte; nur erfolgreiche POSTs aktualisieren die Anzeige.
 - **CMS:** Fünf `st_*`-Felder mit Pflichtangaben und Längenbegrenzungen, Speichervalidierung und optionalen Ausgabe-Elementen. Redaktionstexte werden über `convertEntities="QUOTE"` für HTML und Attribute konvertiert; die Konvertierungsregel des HTML-Vorlagensatzes muss entsprechend eingerichtet sein. Jede Absatzinstanz liefert eigene `data-*`-Attribute, ohne doppelte IDs oder mehrfach eingebundene Skripte.
-- **CI:** GitHub Actions führt Lint, Typprüfung, Tests und XML-Wohlgeformtheitsprüfung aus. Lokale Prüfung: `npm test`, `npm run lint`, `npm run typecheck`, `npm run check:xml`, `npm run build`.
+- **Backend:** .NET-8-Proxy leitet lesende Anfragen und validierte Meldungen an die Mock-API weiter. Er prüft Zählerexistenz, Wertebereich und den neuesten Stand und übersetzt Fehler der Mock-API in definierte JSON-Fehler. Vite leitet `/api` an den Proxy statt direkt an die Mock-API.
+- **CI:** GitHub Actions führt Lint, Typprüfung, Tests, XML-Wohlgeformtheitsprüfung und den Backend-Build aus. Lokale Prüfung: `npm test`, `npm run lint`, `npm run typecheck`, `npm run check:xml`, `npm run build`, `dotnet build backend/ZaehlerstandProxy.csproj`.
 
 **Annahmen:** Zählerstände sind nicht negativ und höchstens 999.999.999; gleiche Werte sind erlaubt. Ein optionaler Verlauf ist ohne Häkchen ausgeblendet. Ein leerer CMS-Erfolgstext fällt auf die Widget-Standardmeldung zurück. Der Einleitungstext ist bewusst unformatiert; Zeilenumbrüche und einfache Formatierungen erfordern eine abgestimmte FirstSpirit-DOM-Konfiguration.
 
-**Bewusst weggelassen:** Teil C (Backend-Proxy), da weder .NET noch Java in dieser Umgebung installiert sind und ein ungetesteter Proxy weniger nützt als ein überprüftes Widget. Als Nächstes würde ich den Proxy mit serverseitiger Plausibilitätsprüfung, Tests gegen einen isolierten Mock und kontrolliertem Fehlerformat ergänzen; außerdem die FirstSpirit-Vorlage auf einem echten Server samt Konvertierungsregel prüfen und Browser-/Accessibility-Tests automatisieren.
+**Bewusst weggelassen / als Nächstes:** Der Proxy ist ein Minimalbeispiel ohne Authentifizierung und atomare Schreiboperationen. Beides ist für Produktion erforderlich. Als Nächstes würde ich automatisierte Backend-Integrationstests ergänzen, die FirstSpirit-Vorlage auf einem echten Server samt Konvertierungsregel prüfen und Browser-/Accessibility-Tests automatisieren.
 
-**KI-Nutzung:** Zur Analyse der Fehler, Recherche der FirstSpirit-Syntax, Implementierung und Erstellung der Tests und Dokumentation; alle Änderungen sind anhand von Tests und den vorhandenen Projektbefehlen zu prüfen.
+**KI-Nutzung:** Zur Analyse der Fehler, Recherche der FirstSpirit-Syntax, Implementierung und Erstellung der Tests und Dokumentation. Der Backend-Proxy wurde lokal gebaut und per HTTP gegen die Mock-API geprüft.
 
-**Produktion:** Vite erzeugt versionierte JS-/CSS-Assets, die einmal pro CMS-Seite aus einem Asset-Host mit passender Cache-Strategie und Content-Security-Policy eingebunden werden. Die FirstSpirit-Absätze liefern nur escaped Markup und `data-*`-Konfiguration; jede Instanz mountet unabhängig. Statische Assets dürfen lange gecacht werden, persönliche Zählerdaten und POST-Antworten nicht. `/api` wird am gleichen Origin über einen authentifizierten Backend-Proxy geroutet; Zugangsdaten verbleiben serverseitig, Berechtigungen werden für jeden Zähler geprüft. Der Proxy erzwingt Wertebereich und Plausibilität gegen den aktuellen Stand, behandelt parallele Meldungen atomar und reicht definierte 4xx/5xx-Antworten ohne interne Details weiter. Timeouts und vorübergehende 503 werden verständlich angezeigt, ohne fälschliche Erfolgsmeldung oder automatische Wiederholung eines POSTs.
+**Produktion:** Vite erzeugt versionierte JS-/CSS-Assets, die einmal pro CMS-Seite aus einem Asset-Host mit passender Cache-Strategie und Content-Security-Policy eingebunden werden. Die FirstSpirit-Absätze liefern nur escaped Markup und `data-*`-Konfiguration; jede Instanz mountet unabhängig. Statische Assets dürfen lange gecacht werden, persönliche Zählerdaten und POST-Antworten nicht. `/api` wird am gleichen Origin über einen authentifizierten Backend-Proxy geroutet; Zugangsdaten verbleiben serverseitig, Berechtigungen werden für jeden Zähler geprüft. Der Proxy erzwingt Wertebereich und Plausibilität gegen den aktuellen Stand und reicht definierte 4xx/5xx-Antworten ohne interne Details weiter; für parallele Meldungen ist zusätzlich eine atomare Prüfung und Speicherung im produktiven Backend erforderlich. Timeouts und vorübergehende 503 werden verständlich angezeigt, ohne fälschliche Erfolgsmeldung oder automatische Wiederholung eines POSTs.
