@@ -11,7 +11,7 @@ type Fields = {
   st_success_message: string
 }
 
-const template = readFileSync(resolve(process.cwd(), 'cms/sectiontemplates/zaehlerstand_widget/output_html.fs'), 'utf8')
+const template = readFileSync(resolve(process.cwd(), 'cms/sectiontemplates/meterReadingWidget/output_html.fs'), 'utf8')
 
 function render(fields: Fields): string {
   const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
@@ -56,14 +56,14 @@ describe('FirstSpirit-Ausgabevorschau', () => {
       st_success_message: '',
     })
     const document = new JSDOM(html).window.document
-    const sections = document.querySelectorAll('section.zaehlerstand-teaser')
+    const sections = document.querySelectorAll('section.meter-reading-teaser')
     expect(sections).toHaveLength(2)
-    expect(sections[0]?.querySelector('[data-zaehlerstand-widget]')?.getAttribute('data-energy-type')).toBe('gas')
-    expect(sections[0]?.querySelector('[data-zaehlerstand-widget]')?.getAttribute('data-show-history')).toBe('true')
-    expect(sections[1]?.querySelector('[data-zaehlerstand-widget]')?.getAttribute('data-energy-type')).toBe('strom')
-    expect(sections[1]?.querySelector('[data-zaehlerstand-widget]')?.getAttribute('data-show-history')).toBe('false')
-    expect(sections[1]?.querySelector('.zaehlerstand-teaser__text')).toBeNull()
-    expect(sections[1]?.querySelector('[data-zaehlerstand-widget]')?.hasAttribute('data-success-message')).toBe(false)
+    expect(sections[0]?.querySelector('[data-meter-reading-widget]')?.getAttribute('data-energy-type')).toBe('gas')
+    expect(sections[0]?.querySelector('[data-meter-reading-widget]')?.getAttribute('data-show-history')).toBe('true')
+    expect(sections[1]?.querySelector('[data-meter-reading-widget]')?.getAttribute('data-energy-type')).toBe('strom')
+    expect(sections[1]?.querySelector('[data-meter-reading-widget]')?.getAttribute('data-show-history')).toBe('false')
+    expect(sections[1]?.querySelector('.meter-reading-teaser__text')).toBeNull()
+    expect(sections[1]?.querySelector('[data-meter-reading-widget]')?.hasAttribute('data-success-message')).toBe(false)
     expect(document.querySelectorAll('[id]')).toHaveLength(0)
   })
 
@@ -75,8 +75,8 @@ describe('FirstSpirit-Ausgabevorschau', () => {
       st_success_message: 'Danke "Kunde" & <weiter>',
     })).window.document
     expect(document.querySelector('h2')?.textContent).toBe('Gas & <Strom>')
-    expect(document.querySelector('.zaehlerstand-teaser__text')?.textContent).toBe('Einleitung <script>alert(1)</script>')
+    expect(document.querySelector('.meter-reading-teaser__text')?.textContent).toBe('Einleitung <script>alert(1)</script>')
     expect(document.querySelector('script')).toBeNull()
-    expect(document.querySelector('[data-zaehlerstand-widget]')?.getAttribute('data-success-message')).toBe('Danke "Kunde" & <weiter>')
+    expect(document.querySelector('[data-meter-reading-widget]')?.getAttribute('data-success-message')).toBe('Danke "Kunde" & <weiter>')
   })
 })

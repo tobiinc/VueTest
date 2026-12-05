@@ -24,4 +24,4 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - run: dotnet build backend/ZaehlerstandProxy.csproj --configuration Release
+      - run: dotnet build backend/meterReadingProxy.csproj --configuration Release

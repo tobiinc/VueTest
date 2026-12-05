@@ -5,9 +5,9 @@ Seiten ein. Die Vorlage besteht – wie in FirstSpirit üblich – aus drei Teil
 
 | Datei | FirstSpirit-Reiter | Inhalt |
 |---|---|---|
-| `sectiontemplates/zaehlerstand_widget/form.xml` | Formular | Eingabekomponenten (`CMS_MODULE`) |
-| `sectiontemplates/zaehlerstand_widget/rules.xml` | Regeln | Regeldefinitionen (`RULES`) |
-| `sectiontemplates/zaehlerstand_widget/output_html.fs` | Ausgabekanal HTML | HTML mit FirstSpirit-Vorlagensyntax (`$CMS_VALUE(...)$` usw.) |
+| `sectiontemplates/meterReadingWidget/form.xml` | Formular | Eingabekomponenten (`CMS_MODULE`) |
+| `sectiontemplates/meterReadingWidget/rules.xml` | Regeln | Regeldefinitionen (`RULES`) |
+| `sectiontemplates/meterReadingWidget/output_html.fs` | Ausgabekanal HTML | HTML mit FirstSpirit-Vorlagensyntax (`$CMS_VALUE(...)$` usw.) |
 
 Die Dateien liegen hier als einfache Textdateien vor. Ein FirstSpirit-Server wird **nicht**
 benötigt. Mit `npm run check:xml` kannst du prüfen, ob deine XML-Dateien wohlgeformt sind.
@@ -40,11 +40,11 @@ Die Ausgabe der Absatzvorlage soll künftig folgendes Markup erzeugen. Das Vue-W
 seine Konfiguration aus den `data-*`-Attributen:
 
 ```html
-<section class="zaehlerstand-teaser">
-  <h2 class="zaehlerstand-teaser__headline">Zählerstand melden</h2>
-  <div class="zaehlerstand-teaser__text"><p>Einleitungstext …</p></div>
+<section class="meter-reading-teaser">
+  <h2 class="meter-reading-teaser__headline">Zählerstand melden</h2>
+  <div class="meter-reading-teaser__text"><p>Einleitungstext …</p></div>
   <div
-    data-zaehlerstand-widget
+    data-meter-reading-widget
     data-energy-type="gas"
     data-show-history="true"
     data-success-message="Danke! Wir haben deinen Zählerstand erhalten."
@@ -54,7 +54,7 @@ seine Konfiguration aus den `data-*`-Attributen:
 
 | Attribut | Werte | Bedeutung |
 |---|---|---|
-| `data-zaehlerstand-widget` | – | Markiert den Einhängepunkt für das Widget |
+| `data-meter-reading-widget` | – | Markiert den Einhängepunkt für das Widget |
 | `data-energy-type` | `gas` \| `strom` | Nur Zähler dieser Energieart anzeigen |
 | `data-show-history` | `true` \| `false` | Verlauf der bisherigen Stände anzeigen |
 | `data-success-message` | Text (optional) | Meldung nach erfolgreichem Absenden |

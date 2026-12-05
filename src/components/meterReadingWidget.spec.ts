@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
-import ZaehlerstandWidget from './ZaehlerstandWidget.vue'
+import meterReadingWidget from './meterReadingWidget.vue'
 
 const meters = [
   { id: 1, meterNumber: '1ESY1160123456', energyType: 'gas', unit: 'm³', label: 'Wohnung', address: '' },
@@ -13,13 +13,13 @@ const readings = [
 
 afterEach(() => vi.unstubAllGlobals())
 
-describe('ZaehlerstandWidget', () => {
+describe('meterReadingWidget', () => {
   it('sortiert Stände und sendet Dezimalkomma als Zahl', async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce({ ok: true, json: async () => meters })
       .mockResolvedValueOnce({ ok: true, json: async () => readings })
       .mockResolvedValueOnce({ ok: true, json: async () => ({ id: 4, meterId: 1, value: 11900.5, readAt: '2026-12-04', source: 'customer' }) })
     vi.stubGlobal('fetch', fetchMock)
-    const wrapper = mount(ZaehlerstandWidget, { props: { energyType: 'gas', showHistory: true } })
+    const wrapper = mount(meterReadingWidget, { props: { energyType: 'gas', showHistory: true } })
     await flushPromises()
     expect(wrapper.text()).toContain('11.820,1 m³')
     expect(wrapper.findAll('tbody tr')).toHaveLength(2)
@@ -35,7 +35,7 @@ describe('ZaehlerstandWidget', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce({ ok: true, json: async () => meters })
       .mockResolvedValueOnce({ ok: true, json: async () => readings })
       .mockResolvedValueOnce({ ok: false, status: 503 }))
-    const wrapper = mount(ZaehlerstandWidget, { props: { energyType: 'gas', showHistory: false } })
+    const wrapper = mount(meterReadingWidget, { props: { energyType: 'gas', showHistory: false } })
     await flushPromises()
     expect(wrapper.find('table').exists()).toBe(false)
     await wrapper.find('select').setValue('3')
@@ -48,7 +48,7 @@ describe('ZaehlerstandWidget', () => {
     const fetchMock = vi.fn().mockResolvedValueOnce({ ok: true, json: async () => meters })
       .mockResolvedValueOnce({ ok: true, json: async () => readings })
     vi.stubGlobal('fetch', fetchMock)
-    const wrapper = mount(ZaehlerstandWidget, { props: { energyType: 'gas', showHistory: true } })
+    const wrapper = mount(meterReadingWidget, { props: { energyType: 'gas', showHistory: true } })
     await flushPromises()
     await wrapper.find('input').setValue('11000')
     await wrapper.find('form').trigger('submit')

@@ -50,8 +50,8 @@ Dann <http://localhost:5173> öffnen.
 src/                    Vue-3-Widget (TypeScript)
 mock-api/               Mock-REST-API (json-server) + openapi.yaml
 cms/                    FirstSpirit-Absatzvorlage (Formular, Regeln, HTML-Ausgabe) + Anforderungen
-backend/                leer – Platz für Teil C
-.github/workflows/      leer – Platz für Teil D
+backend/                .NET-8-Proxy für Teil C
+.github/workflows/      CI für Lint, Typecheck, Tests und XML-Prüfung
 index.html              simuliert eine vom CMS erzeugte Seite mit zwei Widget-Absätzen
 ```
 
@@ -132,9 +132,9 @@ begründen. Viel Spaß!
 ## Meine Lösung
 
 - **Widget:** Zähler und Stände werden pro Instanz geladen; beim Wechsel wird neu geladen und verspätete Antworten werden ignoriert. Stände sind nach Datum sortiert, Einheiten kommen vom Zähler. Lade-, Fehler- und Erfolgszustände, Retry, Labels und Tastaturbedienung ersetzen Alerts. Die ausgelagerte Validierung verarbeitet Dezimalkommas und Tausenderpunkte; nur erfolgreiche POSTs aktualisieren die Anzeige.
-- **CMS:** Fünf `st_*`-Felder mit Pflichtangaben und Längenbegrenzungen, Speichervalidierung und optionalen Ausgabe-Elementen. Redaktionstexte werden über `convertEntities="QUOTE"` für HTML und Attribute konvertiert; die Konvertierungsregel des HTML-Vorlagensatzes muss entsprechend eingerichtet sein. Jede Absatzinstanz liefert eigene `data-*`-Attribute, ohne doppelte IDs oder mehrfach eingebundene Skripte. `output_html.spec.ts` wertet die in `output_html.fs` verwendeten Anweisungen für zwei Beispielabsätze aus und prüft das resultierende HTML auf Konfiguration, ausgelassene Felder und Escaping; das ist keine echte FirstSpirit-Generierung.
+- **CMS:** Fünf `st_*`-Felder mit Pflichtangaben und Längenbegrenzungen, Speichervalidierung und optionalen Ausgabe-Elementen. Redaktionstexte werden über `convertEntities="QUOTE"` für HTML und Attribute konvertiert; die Konvertierungsregel des HTML-Vorlagensatzes muss entsprechend eingerichtet sein. Jede Absatzinstanz liefert eigene `data-*`-Attribute, ohne doppelte IDs oder mehrfach eingebundene Skripte. `outputHtml.spec.ts` wertet die in `output_html.fs` verwendeten Anweisungen für zwei Beispielabsätze aus und prüft das resultierende HTML auf Konfiguration, ausgelassene Felder und Escaping; das ist keine echte FirstSpirit-Generierung.
 - **Backend:** .NET-8-Proxy leitet lesende Anfragen und validierte Meldungen an die Mock-API weiter. Er prüft Zählerexistenz, Wertebereich und den neuesten Stand und übersetzt Fehler der Mock-API in definierte JSON-Fehler. Vite leitet `/api` an den Proxy statt direkt an die Mock-API.
-- **CI:** GitHub Actions führt Lint, Typprüfung, Tests, XML-Wohlgeformtheitsprüfung und den Backend-Build aus. Lokale Prüfung: `npm test`, `npm run lint`, `npm run typecheck`, `npm run check:xml`, `npm run build`, `dotnet build backend/ZaehlerstandProxy.csproj`.
+- **CI:** GitHub Actions führt Lint, Typprüfung, Tests, XML-Wohlgeformtheitsprüfung und den Backend-Build aus. Lokale Prüfung: `npm test`, `npm run lint`, `npm run typecheck`, `npm run check:xml`, `npm run build`, `dotnet build backend/meterReadingProxy.csproj`.
 
 **Annahmen:** Zählerstände sind nicht negativ und höchstens 999.999.999; gleiche Werte sind erlaubt. Ein optionaler Verlauf ist ohne Häkchen ausgeblendet. Ein leerer CMS-Erfolgstext fällt auf die Widget-Standardmeldung zurück. Der Einleitungstext ist bewusst unformatiert; Zeilenumbrüche und einfache Formatierungen erfordern eine abgestimmte FirstSpirit-DOM-Konfiguration.
 

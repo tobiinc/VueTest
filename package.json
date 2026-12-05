@@ -1,5 +1,5 @@
 {
-  "name": "zaehlerstand-widget",
+  "name": "meter-reading-widget",
   "version": "0.1.0",
   "private": true,
   "description": "GASAG Probeaufgabe – Zählerstand-Widget (Starter)",
@@ -11,7 +11,7 @@
     "dev": "vite",
     "mock-api": "node mock-api/server.cjs",
     "mock-api:reset": "node mock-api/server.cjs --reset",
-    "backend": "dotnet run --project backend/ZaehlerstandProxy.csproj",
+    "backend": "dotnet run --project backend/meterReadingProxy.csproj",
     "start": "concurrently -n api,backend,web -c blue,yellow,green \"npm:mock-api\" \"npm:backend\" \"npm:dev\"",
     "build": "vue-tsc --noEmit && vite build",
     "typecheck": "vue-tsc --noEmit",
