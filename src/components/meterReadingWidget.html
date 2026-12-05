@@ -11,15 +11,17 @@
   <form v-if="meters.length" class="widget__form" @submit.prevent="send">
     <div class="widget__field widget__field--meter">
       <label :for="`${instanceId}-meter`">Zähler auswählen</label>
-      <select
-        :id="`${instanceId}-meter`"
-        v-model.number="selectedMeterId"
-        :disabled="sending"
-      >
-        <option v-for="meter in meters" :key="meter.id" :value="meter.id">
-          {{ meter.label }} – {{ formatMeterNumber(meter.meterNumber) }}
-        </option>
-      </select>
+      <div class="widget__select-wrap">
+        <select
+          :id="`${instanceId}-meter`"
+          v-model.number="selectedMeterId"
+          :disabled="sending"
+        >
+          <option v-for="meter in meters" :key="meter.id" :value="meter.id">
+            {{ meter.label }} – {{ formatMeterNumber(meter.meterNumber) }}
+          </option>
+        </select>
+      </div>
     </div>
 
     <p v-if="loadingReadings" role="status">Zählerstände werden geladen …</p>

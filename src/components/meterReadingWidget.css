@@ -32,7 +32,26 @@
   font: inherit;
 }
 
+.widget__select-wrap {
+  position: relative;
+}
+
+.widget__select-wrap::after {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 11px;
+  height: 11px;
+  border-right: 3px solid var(--color-primary);
+  border-bottom: 3px solid var(--color-primary);
+  content: "";
+  pointer-events: none;
+  transform: translateY(-65%) rotate(45deg);
+}
+
 .widget select {
+  appearance: none;
+  padding-right: 48px;
   border: 2px solid var(--color-focus);
 }
 
