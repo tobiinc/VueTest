@@ -1,0 +1,9 @@
+:root {
+  --color-primary: #004b87;
+  --color-on-primary: #fff;
+  --color-text: #1a1a1a;
+  --color-error: #a02424;
+  --color-page-background: #f6f7f9;
+  --color-surface: #e5f0f9;
+  --color-border: #ccc;
+}

@@ -1,8 +1,8 @@
 .widget { max-width: 600px; }
 label { display: block; margin: 1rem 0 0.35rem; font-weight: 600; }
 select, input { box-sizing: border-box; width: 100%; max-width: 400px; padding: 0.6rem; font: inherit; }
-button { margin: 0.75rem 0; padding: 0.6rem 1rem; background: #004b87; color: white; border: 0; cursor: pointer; font: inherit; }
+button { margin: 0.75rem 0; padding: 0.6rem 1rem; background: var(--color-primary, #004b87); color: var(--color-on-primary, #fff); border: 0; cursor: pointer; font: inherit; }
 button:disabled { opacity: 0.6; cursor: wait; }
 table { width: 100%; margin-top: 1.5rem; border-collapse: collapse; text-align: left; }
-th, td { padding: 0.5rem; border-bottom: 1px solid #ccc; }
-[role="alert"] { color: #a02424; }
+th, td { padding: 0.5rem; border-bottom: 1px solid var(--color-border, #ccc); }
+[role="alert"] { color: var(--color-error, #a02424); }

@@ -1,4 +1,6 @@
 import { createApp } from 'vue'
+import './reset.css'
+import './colorTokens.css'
 import './preview.css'
 import meterReadingWidget from './components/meterReadingWidget.vue'
 
