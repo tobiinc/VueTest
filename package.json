@@ -15,7 +15,8 @@
     "start": "concurrently -n api,backend,web -c blue,yellow,green \"npm:mock-api\" \"npm:backend\" \"npm:dev\"",
     "build": "vue-tsc --noEmit && vite build",
     "typecheck": "vue-tsc --noEmit",
-    "lint": "eslint .",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "lint": "eslint . && npm run lint:css",
     "test": "vitest run",
     "test:watch": "vitest",
     "check:xml": "node scripts/check-xml.mjs"
@@ -31,12 +32,14 @@
     "concurrently": "^10.0.0",
     "eslint": "^10.0.0",
     "eslint-plugin-vue": "^10.0.0",
+    "fast-xml-parser": "^5.0.0",
     "jsdom": "^27.0.0",
     "json-server": "0.17.4",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
     "typescript": "~6.0.3",
     "vite": "^8.0.0",
     "vitest": "^5.0.0",
-    "vue-tsc": "^3.0.0",
-    "fast-xml-parser": "^5.0.0"
+    "vue-tsc": "^3.0.0"
   }
 }
