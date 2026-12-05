@@ -23,4 +23,9 @@ export default defineConfigWithVueTs(
     rules: { '@typescript-eslint/no-require-imports': 'off' },
     languageOptions: { globals: { require: 'readonly', module: 'readonly', __dirname: 'readonly', process: 'readonly' } },
   },
+  {
+    // eslint-plugin-vue kann externe Templates mit `template src` nicht auswerten.
+    files: ['src/components/meterReadingWidget.vue'],
+    rules: { '@typescript-eslint/no-unused-vars': 'off' },
+  },
 )
