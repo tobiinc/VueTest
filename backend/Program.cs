@@ -87,6 +87,8 @@ app.MapPost("/api/meters/{id:int}/readings", async (int id, HttpContext context,
 
 app.Run();
 
+public partial class Program { }
+
 public sealed record ReadingInput(double? Value);
 public sealed record Reading(int Id, double Value, string ReadAt);
 

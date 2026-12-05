@@ -55,4 +55,61 @@ describe('meterReadingWidget', () => {
     expect(wrapper.find('[role="alert"]').text()).toContain('nicht kleiner')
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
+
+  it('zeigt übersetzte Quellen im Verlauf', async () => {
+    const estimatedReadings = [
+      ...readings,
+      { id: 3, meterId: 1, value: 9000, readAt: '2024-12-31', source: 'estimated' },
+    ]
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => meters })
+      .mockResolvedValueOnce({ ok: true, json: async () => estimatedReadings }))
+    const wrapper = mount(meterReadingWidget, { props: { energyType: 'gas', showHistory: true } })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Vom Kunden gemeldet')
+    expect(wrapper.text()).toContain('Geschätzt')
+  })
+
+  it('zeigt den Fehler beim Laden der Zähler und erlaubt einen erneuten Versuch', async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: false, status: 500 })
+      .mockResolvedValueOnce({ ok: true, json: async () => meters })
+      .mockResolvedValueOnce({ ok: true, json: async () => readings })
+    vi.stubGlobal('fetch', fetchMock)
+    const wrapper = mount(meterReadingWidget, { props: { energyType: 'gas', showHistory: true } })
+    await flushPromises()
+
+    expect(wrapper.find('[role="alert"]').text()).toContain('Zähler konnten nicht geladen werden')
+    await wrapper.find('[role="alert"] button').trigger('click')
+    await flushPromises()
+
+    expect(wrapper.find('select').exists()).toBe(true)
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+  })
+
+  it('zeigt leere Zählerlisten ohne Formular', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce({ ok: true, json: async () => [] }))
+    const wrapper = mount(meterReadingWidget, { props: { energyType: 'gas', showHistory: false } })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Keine passenden Zähler vorhanden')
+    expect(wrapper.find('form').exists()).toBe(false)
+  })
+
+  it('zeigt einen Fehler, wenn das Speichern fehlschlägt', async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => meters })
+      .mockResolvedValueOnce({ ok: true, json: async () => readings })
+      .mockResolvedValueOnce({ ok: false, status: 500 })
+    vi.stubGlobal('fetch', fetchMock)
+    const wrapper = mount(meterReadingWidget, { props: { energyType: 'gas', showHistory: true } })
+    await flushPromises()
+    await wrapper.find('input').setValue('12000')
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+
+    expect(wrapper.find('[role="alert"]').text()).toContain('fehlgeschlagen')
+    expect(wrapper.find('[role="status"]').exists()).toBe(false)
+  })
 })

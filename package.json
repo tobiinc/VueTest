@@ -18,6 +18,9 @@
     "lint:css": "stylelint \"src/**/*.css\"",
     "lint": "eslint . && npm run lint:css",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:backend": "dotnet test backend.tests/meterReadingProxy.Tests.csproj --configuration Release",
+    "test:all": "npm test && npm run test:backend",
     "test:watch": "vitest",
     "check:xml": "node scripts/check-xml.mjs"
   },
