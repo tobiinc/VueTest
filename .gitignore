@@ -1,5 +1,6 @@
 node_modules/
 dist/
+coverage/
 mock-api/db.json
 *.log
 .DS_Store
