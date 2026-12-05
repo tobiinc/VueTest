@@ -90,6 +90,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
 import type { Meter, Reading } from "../types";
+import { createReading, getMeters, getReadings } from "../services/api";
 import { formatMeterNumber } from "../utils/format";
 import { validateReading } from "../utils/validateReading";
 
@@ -122,27 +123,13 @@ const formatValue = (value: number) =>
 const formatDate = (date: string) =>
   new Intl.DateTimeFormat("de-DE").format(new Date(`${date}T12:00:00`));
 
-async function request<T>(url: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(url, options);
-  if (!response.ok) {
-    throw new Error(
-      response.status === 503
-        ? "Der Dienst ist zurzeit nicht erreichbar."
-        : "Die Anfrage ist fehlgeschlagen.",
-    );
-  }
-  return response.json() as Promise<T>;
-}
-
 async function loadMeters() {
   loadingMeters.value = true;
   meterError.value = "";
   selectedMeterId.value = null;
   readings.value = [];
   try {
-    meters.value = await request<Meter[]>(
-      `/api/meters?energyType=${props.energyType}`,
-    );
+    meters.value = await getMeters(props.energyType);
     selectedMeterId.value = meters.value[0]?.id ?? null;
   } catch {
     meters.value = [];
@@ -163,7 +150,7 @@ async function loadReadings() {
   if (id === null) return;
   loadingReadings.value = true;
   try {
-    const result = await request<Reading[]>(`/api/meters/${id}/readings`);
+    const result = await getReadings(id);
     if (currentRequest === readingRequest.value) {
       readings.value = result.sort(
         (a, b) => b.readAt.localeCompare(a.readAt) || b.id - a.id,
@@ -199,11 +186,7 @@ async function send() {
   }
   sending.value = true;
   try {
-    const reading = await request<Reading>(`/api/meters/${id}/readings`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ value }),
-    });
+    const reading = await createReading(id, value);
     if (id === selectedMeterId.value) {
       readings.value = [reading, ...readings.value].sort(
         (a, b) => b.readAt.localeCompare(a.readAt) || b.id - a.id,
