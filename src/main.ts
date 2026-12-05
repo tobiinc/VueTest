@@ -1,4 +1,5 @@
 import { createApp } from 'vue'
+import './preview.css'
 import ZaehlerstandWidget from './components/ZaehlerstandWidget.vue'
 
 document.querySelectorAll<HTMLElement>('[data-zaehlerstand-widget]').forEach((element) => {
