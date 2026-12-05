@@ -97,7 +97,7 @@
       <tr v-for="reading in readings" :key="reading.id">
         <td>{{ formatDate(reading.readAt) }}</td>
         <td>{{ formatValue(reading.value) }} {{ selectedMeter?.unit }}</td>
-        <td>{{ reading.source }}</td>
+        <td>{{ formatSource(reading.source) }}</td>
       </tr>
     </tbody>
   </table>

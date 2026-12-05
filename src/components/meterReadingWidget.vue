@@ -35,6 +35,12 @@ const formatValue = (value: number) =>
   new Intl.NumberFormat("de-DE", { maximumFractionDigits: 3 }).format(value);
 const formatDate = (date: string) =>
   new Intl.DateTimeFormat("de-DE").format(new Date(`${date}T12:00:00`));
+const formatSource = (source: string) =>
+  ({
+    customer: "Vom Kunden gemeldet",
+    estimated: "Geschätzt",
+    technician: "Vom Techniker gemeldet",
+  })[source] ?? source;
 
 async function loadMeters() {
   loadingMeters.value = true;
