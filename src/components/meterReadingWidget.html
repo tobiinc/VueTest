@@ -8,17 +8,19 @@
     Keine passenden Zähler vorhanden.
   </p>
 
-  <form v-if="meters.length" @submit.prevent="send">
-    <label :for="`${instanceId}-meter`">Zähler auswählen</label>
-    <select
-      :id="`${instanceId}-meter`"
-      v-model.number="selectedMeterId"
-      :disabled="sending"
-    >
-      <option v-for="meter in meters" :key="meter.id" :value="meter.id">
-        {{ meter.label }} – {{ formatMeterNumber(meter.meterNumber) }}
-      </option>
-    </select>
+  <form v-if="meters.length" class="widget__form" @submit.prevent="send">
+    <div class="widget__field widget__field--meter">
+      <label :for="`${instanceId}-meter`">Zähler auswählen</label>
+      <select
+        :id="`${instanceId}-meter`"
+        v-model.number="selectedMeterId"
+        :disabled="sending"
+      >
+        <option v-for="meter in meters" :key="meter.id" :value="meter.id">
+          {{ meter.label }} – {{ formatMeterNumber(meter.meterNumber) }}
+        </option>
+      </select>
+    </div>
 
     <p v-if="loadingReadings" role="status">Zählerstände werden geladen …</p>
     <p v-else-if="readingError" role="alert">
@@ -26,35 +28,49 @@
       <button type="button" @click="loadReadings">Erneut versuchen</button>
     </p>
     <template v-else>
-      <p v-if="latestReading">
-        Letzter Stand:
-        <strong
-          >{{ formatValue(latestReading.value) }}
-          {{ selectedMeter?.unit }}</strong
-        >
-        vom {{ formatDate(latestReading.readAt) }}
-      </p>
-      <p v-else>Für diesen Zähler liegt noch kein Stand vor.</p>
+      <div class="widget__grid">
+        <p v-if="latestReading" class="widget__latest">
+          Letzter Stand:
+          <strong
+            >{{ formatValue(latestReading.value) }}
+            {{ selectedMeter?.unit }}</strong
+          >
+          <small>vom {{ formatDate(latestReading.readAt) }}</small>
+        </p>
+        <p v-else class="widget__latest widget__latest--empty">
+          Für diesen Zähler liegt noch kein Stand vor.
+        </p>
 
-      <label :for="`${instanceId}-value`"
-        >Neuer Zählerstand ({{ selectedMeter?.unit }})</label
+        <div class="widget__field">
+          <label :for="`${instanceId}-value`"
+            >Neuer Zählerstand ({{ selectedMeter?.unit }})</label
+          >
+          <input
+            :id="`${instanceId}-value`"
+            v-model="newValue"
+            inputmode="decimal"
+            autocomplete="off"
+            :aria-invalid="Boolean(inputError)"
+            :aria-describedby="inputError ? `${instanceId}-error` : undefined"
+            :disabled="sending"
+          />
+        </div>
+      </div>
+
+      <p
+        v-if="inputError"
+        :id="`${instanceId}-error`"
+        class="widget__error"
+        role="alert"
       >
-      <input
-        :id="`${instanceId}-value`"
-        v-model="newValue"
-        inputmode="decimal"
-        autocomplete="off"
-        :aria-invalid="Boolean(inputError)"
-        :aria-describedby="inputError ? `${instanceId}-error` : undefined"
-        :disabled="sending"
-      />
-      <p v-if="inputError" :id="`${instanceId}-error`" role="alert">
         {{ inputError }}
       </p>
-      <button type="submit" :disabled="sending">
-        {{ sending ? "Wird gesendet …" : "Senden" }}
-      </button>
-      <p v-if="success" role="status">
+      <div class="widget__actions">
+        <button type="submit" :disabled="sending">
+          {{ sending ? "Wird gesendet …" : "Senden" }}
+        </button>
+      </div>
+      <p v-if="success" class="widget__success" role="status">
         {{
           successMessage || "Danke! Wir haben deinen Zählerstand erhalten."
         }}

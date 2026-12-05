@@ -121,4 +121,4 @@ watch(selectedMeterId, loadReadings);
 onMounted(loadMeters);
 </script>
 
-<style src="./meterReadingWidget.css" scoped />
+<style src="./meterReadingWidget.css" />
