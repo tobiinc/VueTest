@@ -43,7 +43,7 @@ export default defineConfig(({ mode }) => ({
       provider: 'v8',
       reporter: ['text', 'html'],
       include: ['src/**/*.{ts,vue}'],
-      exclude: ['src/**/*.spec.ts', 'src/**/__tests__/**'],
+      exclude: ['src/**/*.spec.ts', 'src/**/__test__/**', 'src/**/__tests__/**'],
     },
   },
 }))

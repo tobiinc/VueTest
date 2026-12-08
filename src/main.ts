@@ -2,7 +2,7 @@ import { createApp } from "vue";
 import "./reset.css";
 import "./colorTokens.css";
 import "./preview.css";
-import meterReadingWidget from "./components/meterReadingWidget.vue";
+import meterReadingWidget from "./components/meterReadingWidget/meterReadingWidget.vue";
 
 export function mountMeterReadingWidgets(root: ParentNode = document): void {
   root

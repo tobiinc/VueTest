@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
-import meterReadingWidget from './meterReadingWidget.vue'
+import meterReadingWidget from '../meterReadingWidget.vue'
 
 const meters = [
   { id: 1, meterNumber: '1ESY1160123456', energyType: 'gas', unit: 'm³', label: 'Wohnung', address: '' },

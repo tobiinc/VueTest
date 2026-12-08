@@ -25,7 +25,7 @@ export default defineConfigWithVueTs(
   },
   {
     // eslint-plugin-vue kann externe Templates mit `template src` nicht auswerten.
-    files: ['src/components/meterReadingWidget.vue'],
+    files: ['src/components/meterReadingWidget/meterReadingWidget.vue'],
     rules: { '@typescript-eslint/no-unused-vars': 'off' },
   },
 )
