@@ -2,7 +2,7 @@ import { createApp } from "vue";
 import "./reset.css";
 import "./colorTokens.css";
 import "./preview.css";
-import meterReadingWidget from "./components/meterReadingWidget/meterReadingWidget.vue";
+import { MeterReadingWidget } from "./components";
 
 export function mountMeterReadingWidgets(root: ParentNode = document): void {
   root
@@ -11,7 +11,7 @@ export function mountMeterReadingWidgets(root: ParentNode = document): void {
       const energyType = element.dataset.energyType;
       if (energyType !== "gas" && energyType !== "strom") return;
 
-      createApp(meterReadingWidget, {
+      createApp(MeterReadingWidget, {
         energyType,
         showHistory: element.dataset.showHistory === "true",
         successMessage: element.dataset.successMessage || undefined,

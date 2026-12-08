@@ -3,9 +3,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
 import type { Meter, Reading, EnergyType } from "../../types";
-import { createReading, getMeters, getReadings } from "../../services/api";
-import { formatMeterNumber } from "../../utils/format";
-import { validateReading } from "../../utils/validateReading";
+import { createReading, getMeters, getReadings } from "../../services";
+import { formatMeterNumber, validateReading } from "../../utils";
 
 const props = defineProps<{
   energyType: EnergyType;
