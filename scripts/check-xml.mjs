@@ -7,7 +7,7 @@ import { XMLValidator } from 'fast-xml-parser'
 
 const root = fileURLToPath(new URL('../cms', import.meta.url))
 
-function findXmlFiles(dir) {
+const findXmlFiles = (dir) => {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name)
     if (statSync(path).isDirectory()) return findXmlFiles(path)

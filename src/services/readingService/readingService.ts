@@ -1,6 +1,6 @@
 import type { Reading } from "../../types";
 
-export async function getReadings(meterId: number): Promise<Reading[]> {
+export const getReadings = async (meterId: number): Promise<Reading[]> => {
   const response = await fetch(`/api/meters/${meterId}/readings`);
   if (!response.ok) {
     throw new Error(
@@ -12,10 +12,10 @@ export async function getReadings(meterId: number): Promise<Reading[]> {
   return response.json() as Promise<Reading[]>;
 }
 
-export async function createReading(
+export const createReading = async (
   meterId: number,
   value: number,
-): Promise<Reading> {
+): Promise<Reading> => {
   const response = await fetch(`/api/meters/${meterId}/readings`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

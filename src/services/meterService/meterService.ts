@@ -1,6 +1,8 @@
 import type { EnergyType, Meter } from "../../types";
 
-export async function getMeters(energyType: EnergyType): Promise<Meter[]> {
+export const getMeters = async (
+  energyType: EnergyType,
+): Promise<Meter[]> => {
   const response = await fetch(`/api/meters?energyType=${energyType}`);
   if (!response.ok) {
     throw new Error(

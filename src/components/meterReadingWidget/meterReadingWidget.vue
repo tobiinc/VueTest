@@ -42,11 +42,9 @@ const formatSource = (source: string) =>
     technician: "Vom Techniker gemeldet",
   })[source] ?? source;
 const sortReadings = (items: Reading[]): Reading[] =>
-  [...items].sort(
-    (a, b) => b.readAt.localeCompare(a.readAt) || b.id - a.id,
-  );
+  [...items].sort((a, b) => b.readAt.localeCompare(a.readAt) || b.id - a.id);
 
-async function loadMeters() {
+const loadMeters = async () => {
   loadingMeters.value = true;
   meterError.value = "";
   selectedMeterId.value = null;
@@ -62,7 +60,7 @@ async function loadMeters() {
   }
 }
 
-async function loadReadings() {
+const loadReadings = async () => {
   const id = selectedMeterId.value;
   const currentRequest = ++readingRequest.value;
   readings.value = [];
@@ -89,7 +87,7 @@ async function loadReadings() {
   }
 }
 
-async function send() {
+const send = async () => {
   const id = selectedMeterId.value;
   if (
     id === null ||
@@ -105,7 +103,8 @@ async function send() {
     lastValue: latestReading.value?.value,
   });
   if (!validation.valid || validation.value === undefined) {
-    inputError.value = validation.error ?? "Bitte einen gültigen Zählerstand eingeben.";
+    inputError.value =
+      validation.error ?? "Bitte einen gültigen Zählerstand eingeben.";
     return;
   }
   sending.value = true;

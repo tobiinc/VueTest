@@ -4,7 +4,7 @@ import "./colorTokens.css";
 import "./preview.css";
 import { MeterReadingWidget } from "./components";
 
-export function mountMeterReadingWidgets(root: ParentNode = document): void {
+export const mountMeterReadingWidgets = (root: ParentNode = document): void => {
   root
     .querySelectorAll<HTMLElement>("[data-meter-reading-widget]")
     .forEach((element) => {

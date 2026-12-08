@@ -4,7 +4,7 @@ import path from 'node:path'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
-function inlineExternalVueTemplateForTests(enabled: boolean) {
+const inlineExternalVueTemplateForTests = (enabled: boolean) => {
   return {
     name: 'inline-external-vue-template-for-tests',
     enforce: 'pre' as const,

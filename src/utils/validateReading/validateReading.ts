@@ -9,10 +9,10 @@ export interface ReadingValidationOutput {
   error?: string;
 }
 
-export function validateReading({
+export const validateReading = ({
   input,
   lastValue,
-}: ReadingValidationInput): ReadingValidationOutput {
+}: ReadingValidationInput): ReadingValidationOutput => {
   const normalized = input.trim();
   if (!/^(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?$/.test(normalized)) {
     return {
