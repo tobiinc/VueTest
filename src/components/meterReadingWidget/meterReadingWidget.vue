@@ -97,12 +97,12 @@ async function send() {
     return;
   inputError.value = "";
   success.value = false;
-  const validation = validateReading(
-    newValue.value,
-    latestReading.value?.value,
-  );
-  if (!validation.valid) {
-    inputError.value = validation.error;
+  const validation = validateReading({
+    input: newValue.value,
+    lastValue: latestReading.value?.value,
+  });
+  if (!validation.valid || validation.value === undefined) {
+    inputError.value = validation.error ?? "Bitte einen gültigen Zählerstand eingeben.";
     return;
   }
   sending.value = true;
