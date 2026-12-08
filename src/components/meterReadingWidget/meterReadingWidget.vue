@@ -97,14 +97,17 @@ async function send() {
     return;
   inputError.value = "";
   success.value = false;
-  const value = validateReading(newValue.value, latestReading.value?.value);
-  if (typeof value === "string") {
-    inputError.value = value;
+  const validation = validateReading(
+    newValue.value,
+    latestReading.value?.value,
+  );
+  if (!validation.valid) {
+    inputError.value = validation.error;
     return;
   }
   sending.value = true;
   try {
-    const reading = await createReading(id, value);
+    const reading = await createReading(id, validation.value);
     if (id === selectedMeterId.value) {
       readings.value = [reading, ...readings.value].sort(
         (a, b) => b.readAt.localeCompare(a.readAt) || b.id - a.id,
