@@ -34,10 +34,10 @@
         <p v-if="latestReading" class="widget__latest">
           Letzter Stand:
           <strong
-            >{{ formatValue(latestReading.value) }}
+            >{{ formatReadingValue(latestReading.value) }}
             {{ selectedMeter?.unit }}</strong
           >
-          <small>vom {{ formatDate(latestReading.readAt) }}</small>
+          <small>vom {{ formatReadingDate(latestReading.readAt) }}</small>
         </p>
         <p v-else class="widget__latest widget__latest--empty">
           Für diesen Zähler liegt noch kein Stand vor.
@@ -95,8 +95,8 @@
     </thead>
     <tbody>
       <tr v-for="reading in readings" :key="reading.id">
-        <td>{{ formatDate(reading.readAt) }}</td>
-        <td>{{ formatValue(reading.value) }} {{ selectedMeter?.unit }}</td>
+        <td>{{ formatReadingDate(reading.readAt) }}</td>
+        <td>{{ formatReadingValue(reading.value) }} {{ selectedMeter?.unit }}</td>
         <td>{{ formatSource(reading.source) }}</td>
       </tr>
     </tbody>

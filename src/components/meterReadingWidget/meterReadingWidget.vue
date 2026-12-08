@@ -4,7 +4,12 @@
 import { computed, onMounted, ref, watch } from "vue";
 import type { Meter, Reading, EnergyType } from "../../types";
 import { createReading, getMeters, getReadings } from "../../services";
-import { formatMeterNumber, validateReading } from "../../utils";
+import {
+  formatMeterNumber,
+  formatReadingDate,
+  formatReadingValue,
+  validateReading,
+} from "../../utils";
 
 const props = defineProps<{
   energyType: EnergyType;
@@ -30,16 +35,16 @@ const selectedMeter = computed(() =>
   meters.value.find((meter) => meter.id === selectedMeterId.value),
 );
 const latestReading = computed(() => readings.value[0]);
-const formatValue = (value: number) =>
-  new Intl.NumberFormat("de-DE", { maximumFractionDigits: 3 }).format(value);
-const formatDate = (date: string) =>
-  new Intl.DateTimeFormat("de-DE").format(new Date(`${date}T12:00:00`));
 const formatSource = (source: string) =>
   ({
     customer: "Vom Kunden gemeldet",
     estimated: "Geschätzt",
     technician: "Vom Techniker gemeldet",
   })[source] ?? source;
+const sortReadings = (items: Reading[]): Reading[] =>
+  [...items].sort(
+    (a, b) => b.readAt.localeCompare(a.readAt) || b.id - a.id,
+  );
 
 async function loadMeters() {
   loadingMeters.value = true;
@@ -70,9 +75,7 @@ async function loadReadings() {
   try {
     const result = await getReadings(id);
     if (currentRequest === readingRequest.value) {
-      readings.value = result.sort(
-        (a, b) => b.readAt.localeCompare(a.readAt) || b.id - a.id,
-      );
+      readings.value = sortReadings(result);
     }
   } catch (error) {
     if (currentRequest === readingRequest.value) {
@@ -109,9 +112,7 @@ async function send() {
   try {
     const reading = await createReading(id, validation.value);
     if (id === selectedMeterId.value) {
-      readings.value = [reading, ...readings.value].sort(
-        (a, b) => b.readAt.localeCompare(a.readAt) || b.id - a.id,
-      );
+      readings.value = sortReadings([reading, ...readings.value]);
       newValue.value = "";
       success.value = true;
     }
