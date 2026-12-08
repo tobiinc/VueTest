@@ -11,7 +11,7 @@ vi.mock("vue", async (importOriginal) => ({
   createApp: mocks.createApp,
 }));
 
-import { mountMeterReadingWidgets } from "../main";
+import { mountMeterReadingWidgets } from "../index";
 
 afterEach(() => {
   document.body.innerHTML = "";

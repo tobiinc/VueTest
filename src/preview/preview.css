@@ -1,0 +1,57 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-text);
+  background: var(--color-page-background);
+}
+
+header {
+  display: none;
+}
+
+main {
+  width: min(calc(100% - 32px), 1474px);
+  margin: 44px auto;
+  padding: 72px clamp(24px, 8.7vw, 128px);
+  background: var(--color-surface);
+  box-shadow: 0 18px 34px rgb(0 0 0 / 16%);
+  display: grid;
+  gap: 72px;
+}
+
+.meter-reading-teaser {
+  background: transparent;
+}
+
+.meter-reading-teaser__headline {
+  margin: 0;
+  padding: 0 0 6px;
+  color: var(--color-primary);
+  border-bottom: 1px solid var(--color-primary);
+  font-size: clamp(1.75rem, 2.2vw, 2rem);
+  line-height: 1.25;
+}
+
+.meter-reading-teaser__text {
+  margin: 18px 0 36px;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+@media (width <= 700px) {
+  main {
+    width: calc(100% - 32px);
+    margin: 16px auto;
+    padding: 36px 20px;
+    gap: 48px;
+  }
+
+  .meter-reading-teaser__headline {
+    font-size: 1.6rem;
+  }
+
+  .meter-reading-teaser__text {
+    margin-bottom: 28px;
+    font-size: 1rem;
+  }
+}
