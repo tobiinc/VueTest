@@ -3,7 +3,7 @@ import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescri
 
 export default defineConfigWithVueTs(
   {
-    ignores: ['dist/**', 'node_modules/**', 'mock-api/db.json'],
+    ignores: ['dist/**', 'coverage/**', 'node_modules/**', 'mock-api/db.json'],
   },
   pluginVue.configs['flat/essential'],
   vueTsConfigs.recommended,
