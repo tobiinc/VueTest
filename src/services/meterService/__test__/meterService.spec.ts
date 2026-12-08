@@ -14,9 +14,30 @@ describe("meterService", () => {
 
     await getMeters("strom");
 
-    expect(fetchMock).toHaveBeenCalledWith(
-      "/api/meters?energyType=strom",
-      undefined,
+    expect(fetchMock).toHaveBeenCalledWith("/api/meters?energyType=strom");
+  });
+
+  it("übersetzt einen 503-Fehler", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: false,
+      status: 503,
+      json: async () => ({}),
+    }));
+
+    await expect(getMeters("gas")).rejects.toThrow(
+      "Der Dienst ist zurzeit nicht erreichbar.",
+    );
+  });
+
+  it("meldet sonstige HTTP-Fehler", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: false,
+      status: 400,
+      json: async () => ({}),
+    }));
+
+    await expect(getMeters("gas")).rejects.toThrow(
+      "Die Anfrage ist fehlgeschlagen.",
     );
   });
 });

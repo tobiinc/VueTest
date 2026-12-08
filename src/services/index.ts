@@ -1,5 +1,2 @@
-export { getMeters } from "./meterService/meterService";
-export {
-  createReading,
-  getReadings,
-} from "./readingService/readingService";
+export * from "./meterService/meterService";
+export * from "./readingService/readingService";

@@ -16,7 +16,31 @@ describe("readingService", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(getReadings(2)).resolves.toEqual(readings);
-    expect(fetchMock).toHaveBeenCalledWith("/api/meters/2/readings", undefined);
+    expect(fetchMock).toHaveBeenCalledWith("/api/meters/2/readings");
+  });
+
+  it("übersetzt einen 503-Fehler beim Laden", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: false,
+      status: 503,
+      json: async () => ({}),
+    }));
+
+    await expect(getReadings(3)).rejects.toThrow(
+      "Der Dienst ist zurzeit nicht erreichbar.",
+    );
+  });
+
+  it("meldet sonstige HTTP-Fehler beim Laden", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: false,
+      status: 400,
+      json: async () => ({}),
+    }));
+
+    await expect(getReadings(2)).rejects.toThrow(
+      "Die Anfrage ist fehlgeschlagen.",
+    );
   });
 
   it("sendet einen neuen Zählerstand als JSON", async () => {
@@ -40,5 +64,29 @@ describe("readingService", () => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ value: 12.5 }),
     });
+  });
+
+  it("meldet Fehler beim Speichern", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: false,
+      status: 400,
+      json: async () => ({}),
+    }));
+
+    await expect(createReading(2, 12.5)).rejects.toThrow(
+      "Die Anfrage ist fehlgeschlagen.",
+    );
+  });
+
+  it("übersetzt einen 503-Fehler beim Speichern", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: false,
+      status: 503,
+      json: async () => ({}),
+    }));
+
+    await expect(createReading(2, 12.5)).rejects.toThrow(
+      "Der Dienst ist zurzeit nicht erreichbar.",
+    );
   });
 });

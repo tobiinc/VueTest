@@ -1,6 +1,13 @@
 import type { EnergyType, Meter } from "../../types";
-import { request } from "../request/request";
 
-export function getMeters(energyType: EnergyType): Promise<Meter[]> {
-  return request<Meter[]>(`/api/meters?energyType=${energyType}`);
+export async function getMeters(energyType: EnergyType): Promise<Meter[]> {
+  const response = await fetch(`/api/meters?energyType=${energyType}`);
+  if (!response.ok) {
+    throw new Error(
+      response.status === 503
+        ? "Der Dienst ist zurzeit nicht erreichbar."
+        : "Die Anfrage ist fehlgeschlagen.",
+    );
+  }
+  return response.json() as Promise<Meter[]>;
 }
