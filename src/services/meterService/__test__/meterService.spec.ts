@@ -4,7 +4,7 @@ import { getMeters } from "../meterService";
 afterEach(() => vi.unstubAllGlobals());
 
 describe("meterService", () => {
-  it("lädt Zähler nach Energieart", async () => {
+  it("loads meters by energy type", async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       status: 200,
@@ -17,7 +17,7 @@ describe("meterService", () => {
     expect(fetchMock).toHaveBeenCalledWith("/api/meters?energyType=strom");
   });
 
-  it("übersetzt einen 503-Fehler", async () => {
+  it("translates a 503 error", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
       ok: false,
       status: 503,
@@ -29,7 +29,7 @@ describe("meterService", () => {
     );
   });
 
-  it("meldet sonstige HTTP-Fehler", async () => {
+  it("reports other HTTP errors", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
       ok: false,
       status: 400,

@@ -4,7 +4,7 @@ import { getReadings, sendReading } from "../readingService"
 afterEach(() => vi.unstubAllGlobals());
 
 describe("readingService", () => {
-  it("lädt Zählerstände eines Zählers", async () => {
+  it("loads a meter's readings", async () => {
     const readings = [
       { id: 1, meterId: 2, value: 10, readAt: "2026-01-01", source: "customer" },
     ];
@@ -19,7 +19,7 @@ describe("readingService", () => {
     expect(fetchMock).toHaveBeenCalledWith("/api/meters/2/readings");
   });
 
-  it("übersetzt einen 503-Fehler beim Laden", async () => {
+  it("translates a 503 error while loading", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
       ok: false,
       status: 503,
@@ -31,7 +31,7 @@ describe("readingService", () => {
     );
   });
 
-  it("meldet sonstige HTTP-Fehler beim Laden", async () => {
+  it("reports other HTTP errors while loading", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
       ok: false,
       status: 400,
@@ -43,7 +43,7 @@ describe("readingService", () => {
     );
   });
 
-  it("sendet einen neuen Zählerstand als JSON", async () => {
+  it("sends a new reading as JSON", async () => {
     const reading = {
       id: 3,
       meterId: 2,
@@ -66,7 +66,7 @@ describe("readingService", () => {
     });
   });
 
-  it("meldet Fehler beim Speichern", async () => {
+  it("reports saving errors", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
       ok: false,
       status: 400,
@@ -78,7 +78,7 @@ describe("readingService", () => {
     );
   });
 
-  it("übersetzt einen 503-Fehler beim Speichern", async () => {
+  it("translates a 503 error while saving", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
       ok: false,
       status: 503,

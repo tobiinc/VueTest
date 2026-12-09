@@ -23,7 +23,7 @@ beforeEach(() => {
 });
 
 describe("mountMeterReadingWidgets", () => {
-  it("mountet jede gültige Widget-Konfiguration unabhängig", () => {
+  it("mounts each valid widget configuration independently", () => {
     const root = document.createElement("main");
     root.innerHTML = `
       <div
@@ -66,7 +66,7 @@ describe("mountMeterReadingWidgets", () => {
     expect(mocks.mount).toHaveBeenNthCalledWith(2, root.children[1]);
   });
 
-  it("ignoriert Elemente ohne gültige Energieart", () => {
+  it("ignores elements without a valid energy type", () => {
     const root = document.createElement("main");
     root.innerHTML = '<div data-meter-reading-widget data-energy-type="wasser"></div>';
 

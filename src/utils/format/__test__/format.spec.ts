@@ -6,23 +6,23 @@ import {
 } from '../format'
 
 describe('formatMeterNumber', () => {
-  it('gruppiert die Zählernummer in 4er-Blöcke', () => {
+  it('groups the meter number into blocks of four', () => {
     expect(formatMeterNumber('1ESY1160123456')).toBe('1ESY 1160 1234 56')
   })
 
-  it('entfernt vorhandene Leerzeichen vor dem Gruppieren', () => {
+  it('removes existing spaces before grouping', () => {
     expect(formatMeterNumber('1ESY 116 0123456')).toBe('1ESY 1160 1234 56')
   })
 })
 
 describe('formatReadingValue', () => {
-  it('formatiert Zählerstände nach deutscher Schreibweise', () => {
+  it('formats readings using German notation', () => {
     expect(formatReadingValue(11900.5)).toBe('11.900,5')
   })
 })
 
 describe('formatReadingDate', () => {
-  it('formatiert ein Datum für die deutsche Anzeige', () => {
+  it('formats a date for German display', () => {
     expect(formatReadingDate('2026-07-01')).toBe('1.7.2026')
   })
 })
