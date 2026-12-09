@@ -14,7 +14,7 @@ const readings = [
 afterEach(() => vi.unstubAllGlobals())
 
 describe('meterReadingWidget', () => {
-  it('sortiert Stände und sendet Dezimalkomma als Zahl', async () => {
+  it('sorts readings and sends a decimal comma as a number', async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce({ ok: true, json: async () => meters })
       .mockResolvedValueOnce({ ok: true, json: async () => readings })
       .mockResolvedValueOnce({ ok: true, json: async () => ({ id: 4, meterId: 1, value: 11900.5, readAt: '2026-12-04', source: 'customer' }) })
@@ -31,7 +31,7 @@ describe('meterReadingWidget', () => {
     expect(wrapper.text()).toContain('11.900,5 m³')
   })
 
-  it('zeigt API-Fehler beim Zählerwechsel und keinen Verlauf bei deaktivierter Option', async () => {
+  it('shows an API error when switching meters and hides history when disabled', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce({ ok: true, json: async () => meters })
       .mockResolvedValueOnce({ ok: true, json: async () => readings })
       .mockResolvedValueOnce({ ok: false, status: 503 }))
@@ -44,7 +44,7 @@ describe('meterReadingWidget', () => {
     expect(wrapper.find('input').exists()).toBe(false)
   })
 
-  it('verhindert das Senden kleinerer Stände', async () => {
+  it('prevents sending a lower reading', async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce({ ok: true, json: async () => meters })
       .mockResolvedValueOnce({ ok: true, json: async () => readings })
     vi.stubGlobal('fetch', fetchMock)
@@ -56,7 +56,7 @@ describe('meterReadingWidget', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
-  it('zeigt übersetzte Quellen im Verlauf', async () => {
+  it('shows translated reading sources in the history', async () => {
     const estimatedReadings = [
       ...readings,
       { id: 3, meterId: 1, value: 9000, readAt: '2024-12-31', source: 'estimated' },
@@ -71,7 +71,7 @@ describe('meterReadingWidget', () => {
     expect(wrapper.text()).toContain('Geschätzt')
   })
 
-  it('zeigt den Fehler beim Laden der Zähler und erlaubt einen erneuten Versuch', async () => {
+  it('shows a meter loading error and allows retrying', async () => {
     const fetchMock = vi.fn()
       .mockResolvedValueOnce({ ok: false, status: 500 })
       .mockResolvedValueOnce({ ok: true, json: async () => meters })
@@ -88,7 +88,7 @@ describe('meterReadingWidget', () => {
     expect(fetchMock).toHaveBeenCalledTimes(3)
   })
 
-  it('zeigt leere Zählerlisten ohne Formular', async () => {
+  it('shows an empty meter list without a form', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce({ ok: true, json: async () => [] }))
     const wrapper = mount(meterReadingWidget, { props: { energyType: 'gas', showHistory: false } })
     await flushPromises()
@@ -97,7 +97,7 @@ describe('meterReadingWidget', () => {
     expect(wrapper.find('form').exists()).toBe(false)
   })
 
-  it('zeigt einen Fehler, wenn das Speichern fehlschlägt', async () => {
+  it('shows an error when saving fails', async () => {
     const fetchMock = vi.fn()
       .mockResolvedValueOnce({ ok: true, json: async () => meters })
       .mockResolvedValueOnce({ ok: true, json: async () => readings })
