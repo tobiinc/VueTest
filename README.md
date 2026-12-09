@@ -138,7 +138,7 @@ begründen. Viel Spaß!
 
 **Annahmen:** Zählerstände sind nicht negativ und höchstens 999.999.999; gleiche Werte sind erlaubt. Ein optionaler Verlauf ist ohne Häkchen ausgeblendet. Ein leerer CMS-Erfolgstext fällt auf die Widget-Standardmeldung zurück. Der Einleitungstext ist bewusst unformatiert; Zeilenumbrüche und einfache Formatierungen erfordern eine abgestimmte FirstSpirit-DOM-Konfiguration.
 
-**Bewusst weggelassen / als Nächstes:** Die FirstSpirit-Vorlage wurde nicht auf einem echten Server samt Konvertierungsregel geprüft; die vorhandenen Tests simulieren die relevanten Ausgaberegeln. Der Proxy ist weiterhin ein Minimalbeispiel ohne Authentifizierung, Autorisierung und atomare Schreiboperationen. Diese Punkte sind für einen produktiven Einsatz erforderlich.
+**Bewusst weggelassen / als Nächstes:** End-to-End-Tests wurden aus Zeitgründen nicht ergänzt. Die FirstSpirit-Vorlage wurde nicht auf einem echten Server samt Konvertierungsregel geprüft; die vorhandenen Tests simulieren die relevanten Ausgaberegeln. Der Proxy ist weiterhin ein Minimalbeispiel ohne Authentifizierung, Autorisierung und atomare Schreiboperationen. Diese Punkte sind für einen produktiven Einsatz erforderlich.
 
 **KI-Nutzung:** Zur Analyse der Fehler, Recherche der FirstSpirit-Syntax, Implementierung und Erstellung der Tests und Dokumentation. Der Backend-Proxy wurde lokal gebaut und per HTTP gegen die Mock-API geprüft.
 
