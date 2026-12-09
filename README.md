@@ -154,7 +154,7 @@ begründen. Viel Spaß!
 
 **KI-Nutzung:**
 
-KI-Werkzeuge wurden zur Analyse der Fehler, zur Recherche der FirstSpirit-Syntax sowie bei der Implementierung, Test-Erstellung und Dokumentation eingesetzt. Der Backend-Proxy wurde lokal gebaut und per HTTP gegen die Mock-API geprüft.
+- KI-Werkzeuge wurden zur Analyse der Fehler, zur Recherche der FirstSpirit-Syntax sowie bei der Implementierung, Test-Erstellung und Dokumentation eingesetzt. Der Backend-Proxy wurde lokal gebaut und per HTTP gegen die Mock-API geprüft.
 
 **Produktion:**
 
