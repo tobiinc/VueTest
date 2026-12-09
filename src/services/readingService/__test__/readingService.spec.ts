@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createReading, getReadings } from "../readingService";
+import { getReadings, sendReading } from "../readingService"
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -58,7 +58,7 @@ describe("readingService", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
 
-    await expect(createReading(2, 12.5)).resolves.toEqual(reading);
+    await expect(sendReading(2, 12.5)).resolves.toEqual(reading);
     expect(fetchMock).toHaveBeenCalledWith("/api/meters/2/readings", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -73,7 +73,7 @@ describe("readingService", () => {
       json: async () => ({}),
     }));
 
-    await expect(createReading(2, 12.5)).rejects.toThrow(
+    await expect(sendReading(2, 12.5)).rejects.toThrow(
       "Die Anfrage ist fehlgeschlagen.",
     );
   });
@@ -85,7 +85,7 @@ describe("readingService", () => {
       json: async () => ({}),
     }));
 
-    await expect(createReading(2, 12.5)).rejects.toThrow(
+    await expect(sendReading(2, 12.5)).rejects.toThrow(
       "Der Dienst ist zurzeit nicht erreichbar.",
     );
   });

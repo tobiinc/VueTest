@@ -2,8 +2,8 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
-import type { Meter, Reading, EnergyType } from "../../types";
-import { createReading, getMeters, getReadings } from "../../services";
+import type { Meter, Reading, EnergyType, ReadingSource } from "../../types";
+import { getMeters, getReadings, sendReading } from "../../services";
 import {
   formatMeterNumber,
   formatReadingDate,
@@ -35,7 +35,7 @@ const selectedMeter = computed(() =>
   meters.value.find((meter) => meter.id === selectedMeterId.value),
 );
 const latestReading = computed(() => readings.value[0]);
-const formatSource = (source: string) =>
+const formatSource = (source: ReadingSource) =>
   ({
     customer: "Vom Kunden gemeldet",
     estimated: "Geschätzt",
@@ -58,7 +58,7 @@ const loadMeters = async () => {
   } finally {
     loadingMeters.value = false;
   }
-}
+};
 
 const loadReadings = async () => {
   const id = selectedMeterId.value;
@@ -85,7 +85,7 @@ const loadReadings = async () => {
   } finally {
     if (currentRequest === readingRequest.value) loadingReadings.value = false;
   }
-}
+};
 
 const send = async () => {
   const id = selectedMeterId.value;
@@ -109,7 +109,7 @@ const send = async () => {
   }
   sending.value = true;
   try {
-    const reading = await createReading(id, validation.value);
+    const reading = await sendReading(id, validation.value);
     if (id === selectedMeterId.value) {
       readings.value = sortReadings([reading, ...readings.value]);
       newValue.value = "";
@@ -123,7 +123,7 @@ const send = async () => {
   } finally {
     sending.value = false;
   }
-}
+};
 
 watch(selectedMeterId, loadReadings);
 onMounted(loadMeters);
