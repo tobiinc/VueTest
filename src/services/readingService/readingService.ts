@@ -12,7 +12,7 @@ export const getReadings = async (meterId: number): Promise<Reading[]> => {
   return response.json() as Promise<Reading[]>;
 }
 
-export const createReading = async (
+export const sendReading = async (
   meterId: number,
   value: number,
 ): Promise<Reading> => {

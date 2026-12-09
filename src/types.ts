@@ -1,4 +1,6 @@
 export type EnergyType = "gas" | "strom";
+
+export type ReadingSource = "customer" | "estimated" | "technician";
 export interface Meter {
   id: number;
   meterNumber: string;
@@ -13,5 +15,5 @@ export interface Reading {
   meterId: number;
   value: number;
   readAt: string;
-  source: string;
+  source: ReadingSource;
 }

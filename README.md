@@ -3,7 +3,7 @@
 Willkommen und danke für dein Interesse!
 
 In dieser Aufgabe entwickelst du ein kleines, bestehendes Feature weiter: ein **Vue-Widget**, mit dem
-Kund*innen ihren Zählerstand melden können, und die **FirstSpirit-Absatzvorlage**, über die die
+Kund\*innen ihren Zählerstand melden können, und die **FirstSpirit-Absatzvorlage**, über die die
 Redaktion das Widget in Seiten einbaut.
 
 Der Code in diesem Repository ist **bewusst nicht in gutem Zustand**: Es gibt Fehler, Lint-Fehler
@@ -34,15 +34,15 @@ npm start            # startet Mock-API (3001), Backend-Proxy (3002) und Vite (5
 
 Dann <http://localhost:5173> öffnen.
 
-| Befehl | Zweck |
-|---|---|
-| `npm start` | Mock-API und Dev-Server zusammen starten |
-| `npm run mock-api` / `npm run backend` / `npm run dev` | einzeln starten |
-| `npm run mock-api:reset` | Mock-Daten auf den Ausgangszustand zurücksetzen |
-| `npm test` | Unit-Tests (Vitest) |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | TypeScript-Prüfung (vue-tsc) |
-| `npm run check:xml` | Prüft die XML-Dateien unter `cms/` auf Wohlgeformtheit |
+| Befehl                                                 | Zweck                                                  |
+| ------------------------------------------------------ | ------------------------------------------------------ |
+| `npm start`                                            | Mock-API und Dev-Server zusammen starten               |
+| `npm run mock-api` / `npm run backend` / `npm run dev` | einzeln starten                                        |
+| `npm run mock-api:reset`                               | Mock-Daten auf den Ausgangszustand zurücksetzen        |
+| `npm test`                                             | Unit-Tests (Vitest)                                    |
+| `npm run lint`                                         | ESLint                                                 |
+| `npm run typecheck`                                    | TypeScript-Prüfung (vue-tsc)                           |
+| `npm run check:xml`                                    | Prüft die XML-Dateien unter `cms/` auf Wohlgeformtheit |
 
 ## Was ist drin?
 
@@ -131,15 +131,38 @@ begründen. Viel Spaß!
 
 ## Meine Lösung
 
-- **Widget:** Zähler und Stände werden pro Instanz geladen; beim Wechsel wird neu geladen und verspätete Antworten werden ignoriert. Stände sind nach Datum sortiert, Einheiten kommen vom Zähler. Lade-, Fehler- und Erfolgszustände, Retry, Labels und Tastaturbedienung ersetzen Alerts. Die ausgelagerte Validierung verarbeitet Dezimalkommas und Tausenderpunkte; nur erfolgreiche POSTs aktualisieren die Anzeige. Components, Services und Utilities sind jeweils modular strukturiert; zugehörige Tests liegen in `__test__`-Ordnern.
-- **CMS:** Fünf `st_*`-Felder mit Pflichtangaben und Längenbegrenzungen, Speichervalidierung und optionalen Ausgabe-Elementen. Redaktionstexte werden über `convertEntities="QUOTE"` für HTML und Attribute konvertiert; die Konvertierungsregel des HTML-Vorlagensatzes muss entsprechend eingerichtet sein. Jede Absatzinstanz liefert eigene `data-*`-Attribute, ohne doppelte IDs oder mehrfach eingebundene Skripte. `outputHtml.spec.ts` wertet die in `output_html.fs` verwendeten Anweisungen für zwei Beispielabsätze aus und prüft das resultierende HTML auf Konfiguration, ausgelassene Felder und Escaping; das ist keine echte FirstSpirit-Generierung.
-- **Backend:** .NET-8-Proxy leitet lesende Anfragen und validierte Meldungen an die Mock-API weiter. Er prüft Zählerexistenz, Wertebereich und den neuesten Stand und übersetzt Fehler der Mock-API in definierte JSON-Fehler. Der Proxy ist durch automatisierte Integrationstests abgedeckt. Vite leitet `/api` an den Proxy statt direkt an die Mock-API.
-- **CI:** GitHub Actions führt Lint, Typprüfung, Frontend- und Backend-Tests, XML-Wohlgeformtheitsprüfung sowie den Backend-Build aus. Lokale Prüfung: `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:coverage`, `npm run test:backend`, `npm run build`, `npm run check:xml`.
+- **Struktur und Lesbarkeit:** Die Templates wurden für eine bessere Übersicht in kleinere Dateien aufgeteilt. Die Vue-/TypeScript-Logik liegt in `.vue`, das HTML-Template in `.html` und die Styles in `.css`. Die Preview ist unter `src/preview/` gebündelt. Components, Services und Utilities haben jeweils eigene Ordner. Die zugehörigen Tests liegen in `__test__`-Ordnern. Diese Aufteilung macht Verantwortlichkeiten schneller auffindbar und erleichtert die Weiterentwicklung.
+- **Widget:** Zähler und Zählerstände werden pro Instanz geladen. Beim Wechsel des Zählers werden die Daten neu geladen und verspätete Antworten ignoriert. Stände werden nach Datum sortiert und die Einheit wird vom ausgewählten Zähler übernommen. Lade-, Fehler- und Erfolgszustände, Retry-Möglichkeiten, Labels und Tastaturbedienung ersetzen unklare oder blockierende Alerts. Die Validierung verarbeitet deutsche Dezimalkommas und Tausenderpunkte. Nur erfolgreiche POST-Anfragen aktualisieren die Anzeige. Diese Änderungen verbessern die Nutzerführung und verhindern veraltete oder fälschlich erfolgreiche Zustände.
+- **Design:** Die Oberfläche wurde an die Designvorlage der [GASAG-Kontaktseite „Zählerstand melden“](https://www.gasag.de/formulare/kontakt/zaehlerstand-melden) angelehnt. Farben, Abstände, Überschriften, Formularelemente und der Senden-Button orientieren sich am Vorbild. Ziel der Anpassung war eine bessere Wiedererkennbarkeit und eine konsistente Nutzererfahrung mit dem bestehenden GASAG-Formulardesign.
+- **Services und Utilities:** Die API-Logik wurde in Meter- und Reading-Services aufgeteilt. Jeder Request enthält seinen eigenen `fetch`-, Fehler- und JSON-Code. Formatierung, Validierung und Ergebnis-Interfaces sind als separat testbare Utilities organisiert. `createReading` wurde passend zur fachlichen Aktion in `sendReading` umbenannt. Dadurch sind die Funktionsnamen eindeutiger und die einzelnen Verantwortlichkeiten kleiner.
+- **CMS:** Die Absatzvorlage verwendet fünf `st_*`-Felder mit Pflichtangaben und Längenbegrenzungen. Nicht gepflegte optionale Inhalte werden nicht ausgegeben. Redaktionstexte werden über `convertEntities="QUOTE"` für HTML und Attribute konvertiert. Die Konvertierungsregel des HTML-Vorlagensatzes muss dafür entsprechend eingerichtet sein. Jede Absatzinstanz liefert eigene `data-*`-Attribute und bindet weder doppelte IDs noch mehrfach benötigte Skripte ein. `outputHtml.spec.ts` prüft zwei Beispielabsätze auf unabhängige Konfiguration, ausgelassene Felder und Escaping. Die Tests simulieren die Vorlagenausgabe, ersetzen aber keine Prüfung auf einem echten FirstSpirit-Server.
+- **Backend:** Der .NET-8-Proxy leitet lesende Anfragen und validierte Meldungen an die Mock-API weiter. Er prüft die Zählerexistenz, den Wertebereich und den neuesten Stand. Fehler der Mock-API werden in definierte JSON-Fehler übersetzt. Der Proxy ist durch automatisierte Integrationstests abgedeckt. Vite leitet `/api` an den Proxy statt direkt an die Mock-API. Dadurch bleiben Validierung und Zugang zur API an einer zentralen Stelle.
+- **CI:** GitHub Actions führt bei Pushes und Pull Requests Linting, Typecheck, Frontend- und Backend-Tests, Coverage, den Frontend-Build, die XML-Wohlgeformtheitsprüfung sowie den Backend-Build aus. Lokal können dieselben Schritte mit `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:coverage`, `npm run test:backend`, `npm run build` und `npm run check:xml` ausgeführt werden. So werden Fehler möglichst früh vor einer Abgabe erkannt.
 
-**Annahmen:** Zählerstände sind nicht negativ und höchstens 999.999.999; gleiche Werte sind erlaubt. Ein optionaler Verlauf ist ohne Häkchen ausgeblendet. Ein leerer CMS-Erfolgstext fällt auf die Widget-Standardmeldung zurück. Der Einleitungstext ist bewusst unformatiert; Zeilenumbrüche und einfache Formatierungen erfordern eine abgestimmte FirstSpirit-DOM-Konfiguration.
+**Annahmen:**
 
-**Bewusst weggelassen / als Nächstes:** Die FirstSpirit-Vorlage wurde nicht auf einem echten Server samt Konvertierungsregel geprüft; die vorhandenen Tests simulieren die relevanten Ausgaberegeln. Der Proxy ist weiterhin ein Minimalbeispiel ohne Authentifizierung, Autorisierung und atomare Schreiboperationen. Diese Punkte sind für einen produktiven Einsatz erforderlich.
+- Zählerstände sind nicht negativ und höchstens 999.999.999.
+- Gleiche Zählerstände sind erlaubt.
+- Ein optionaler Verlauf ist ohne aktivierte Option ausgeblendet.
+- Ein leerer CMS-Erfolgstext verwendet die Standardmeldung des Widgets.
+- Der Einleitungstext wird bewusst unformatiert ausgegeben. Zeilenumbrüche und einfache Formatierungen erfordern eine abgestimmte FirstSpirit-DOM-Konfiguration.
 
-**KI-Nutzung:** Zur Analyse der Fehler, Recherche der FirstSpirit-Syntax, Implementierung und Erstellung der Tests und Dokumentation. Der Backend-Proxy wurde lokal gebaut und per HTTP gegen die Mock-API geprüft.
+**Bewusst weggelassen / als Nächstes:**
 
-**Produktion:** Vite erzeugt versionierte JS-/CSS-Assets, die einmal pro CMS-Seite aus einem Asset-Host mit passender Cache-Strategie und Content-Security-Policy eingebunden werden. Die FirstSpirit-Absätze liefern nur escaped Markup und `data-*`-Konfiguration; jede Instanz mountet unabhängig. Statische Assets dürfen lange gecacht werden, persönliche Zählerdaten und POST-Antworten nicht. `/api` wird am gleichen Origin über einen authentifizierten Backend-Proxy geroutet; Zugangsdaten verbleiben serverseitig, Berechtigungen werden für jeden Zähler geprüft. Der Proxy erzwingt Wertebereich und Plausibilität gegen den aktuellen Stand und reicht definierte 4xx/5xx-Antworten ohne interne Details weiter; für parallele Meldungen ist zusätzlich eine atomare Prüfung und Speicherung im produktiven Backend erforderlich. Timeouts und vorübergehende 503 werden verständlich angezeigt, ohne fälschliche Erfolgsmeldung oder automatische Wiederholung eines POSTs.
+- End-to-End-Tests wurden aus Zeitgründen nicht ergänzt.
+- Die FirstSpirit-Vorlage wurde nicht auf einem echten Server samt Konvertierungsregel geprüft. Die vorhandenen Tests simulieren die relevanten Ausgaberegeln.
+- Der Proxy ist weiterhin ein Minimalbeispiel ohne Authentifizierung, Autorisierung und atomare Schreiboperationen. Diese Punkte sind für einen produktiven Einsatz erforderlich.
+
+**KI-Nutzung:**
+
+- KI-Werkzeuge wurden zur Analyse der Fehler, zur Recherche der FirstSpirit-Syntax sowie bei der Implementierung, Test-Erstellung und Dokumentation eingesetzt. Der Backend-Proxy wurde lokal gebaut und per HTTP gegen die Mock-API geprüft.
+
+**Produktion:**
+
+- Vite erzeugt versionierte JS-/CSS-Assets. Diese werden einmal pro CMS-Seite von einem Asset-Host mit passender Cache-Strategie und Content-Security-Policy eingebunden.
+- Die FirstSpirit-Absätze liefern escaped Markup und `data-*`-Konfiguration. Jede Widget-Instanz wird unabhängig eingebunden.
+- Statische Assets dürfen lange gecacht werden. Persönliche Zählerdaten und POST-Antworten dürfen dagegen nicht aus dem Cache bedient werden.
+- `/api` wird am gleichen Origin über einen authentifizierten Backend-Proxy geroutet. Zugangsdaten verbleiben serverseitig und Berechtigungen werden für jeden Zähler geprüft.
+- Der Proxy erzwingt Wertebereich und Plausibilität gegen den aktuellen Stand. Er gibt definierte 4xx- und 5xx-Fehler ohne interne Details weiter.
+- Für parallele Meldungen sind zusätzlich eine atomare Prüfung und Speicherung im produktiven Backend erforderlich.
+- Timeouts und vorübergehende 503-Fehler werden verständlich angezeigt. Eine erfolgreiche Meldung wird nicht fälschlich angezeigt und POST-Anfragen werden nicht automatisch wiederholt.

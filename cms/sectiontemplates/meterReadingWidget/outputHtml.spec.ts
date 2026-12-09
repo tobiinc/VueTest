@@ -45,8 +45,8 @@ const defaults: Fields = {
   st_success_message: 'Danke! Wir haben deinen Zählerstand erhalten.',
 }
 
-describe('FirstSpirit-Ausgabevorschau', () => {
-  it('erzeugt für zwei unterschiedliche Absätze unabhängige Widget-Konfigurationen', () => {
+describe('FirstSpirit output preview', () => {
+  it('creates independent widget configurations for two different sections', () => {
     const html = render(defaults) + render({
       ...defaults,
       st_headline: 'Stromzähler ablesen',
@@ -67,7 +67,7 @@ describe('FirstSpirit-Ausgabevorschau', () => {
     expect(document.querySelectorAll('[id]')).toHaveLength(0)
   })
 
-  it('escaped Anführungszeichen und HTML in Redaktionstexten für Attribute und Inhalt', () => {
+  it('escapes quotes and HTML in editorial text for attributes and content', () => {
     const document = new JSDOM(render({
       ...defaults,
       st_headline: 'Gas & <Strom>',
